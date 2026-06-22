@@ -13,14 +13,16 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
+from dotenv import load_dotenv
+
+load_dotenv()  # Загружаем переменные окружения из .env файла
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = Path(__file__).resolve().parent.parent # Используем pathlib для BASE_DIR
 
 # Временная настройка для SQLite на MacBook
 # В продакшене DATABASE_URL будет браться из переменных окружения
 DATABASE_URL = os.environ.get('DATABASE_URL', f'sqlite:///{os.path.join(BASE_DIR, "db.sqlite3")}')
-
 DATABASES = {
     'default': dj_database_url.parse(DATABASE_URL)
 }
